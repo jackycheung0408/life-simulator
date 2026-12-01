@@ -12,6 +12,7 @@ town_devices
 town_duels
 town_econ
 town_errlog
+town_ledger
 town_events
 town_flags
 town_happy

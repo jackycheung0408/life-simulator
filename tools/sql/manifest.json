@@ -1443,6 +1443,23 @@
     "town_flag.sql"
    ],
    "note": "鎮旗回滾實測"
+  },
+  {
+   "file": "town_ledger.sql",
+   "kind": "patch",
+   "needs": [
+    "town.sql"
+   ],
+   "note": "金錢流水帳：town_ledger 表、town_residents AFTER UPDATE OF money 觸發器（fn 取呼叫堆疊、賭場暫時換錢不記）、town_ledger RPC（view／sum，只看自己）、pg_cron 每天清 30 天前"
+  },
+  {
+   "file": "town_ledger_test.sql",
+   "kind": "test",
+   "needs": [
+    "town_ledger.sql",
+    "town_casino.sql"
+   ],
+   "note": "金錢流水帳回滾實測（含 100 次更新的延遲）"
   }
  ]
 }
