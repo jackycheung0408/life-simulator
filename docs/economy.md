@@ -97,3 +97,12 @@
 - 莊園外觀（v349 的「房子換莊園圖」已於 v352 移除，改成獨立一棟，見「莊園獨立一棟」）；市政廳 `civicModal` 公告欄最上面一行「鎮基金：$N」（`town_civic view` 的 `fund`）。視覺情境 `estate-home`（家照舊外觀）、`estate-yard`、`in-estate`、`modal-civic`。
 - 沒做：擊掌／訊息遞減、好感正值衰減、高階打工遞減（使用者未選）；基金回流、NPC。未驗證：所有 SQL 沒在 Postgres 跑過（等回滾實測）。
 
+
+## 金錢流水帳（2026-12-01；**SQL 狀態：尚未套用正式站**，檔 `supabase/town_ledger.sql`，實測 `town_ledger_test.sql`（回滾，REPORT），登記在 `tools/sql/manifest.json`）
+- 起因：要追錢去哪只能靠 `town_events` 和快照重建，沒有逐筆帳本。表 `town_ledger(id, at, txat, rid, tid, delta, bal, fn, path)`，RLS 全關、不給 anon／authenticated 權限，索引 `(rid, id desc)`，備份清單已列。
+- 記帳：`town_residents` 的 `AFTER UPDATE OF money` 觸發器（`when new.money is distinct from old.money`）。`fn` 用 `GET DIAGNOSTICS PG_CONTEXT` 解析呼叫堆疊：動到錢的函式 `<-` 最外層入口（例 `town_rent<-town_state`，只有一層就一個名字，沒有函式堆疊是 `(sql)`）；`path` 是 `request.path`。整段包 `exception when others then null`，記帳失敗不影響遊戲。
+- 不記：`town_casino` 內部把 money 暫換成籌碼再換回現金（堆疊含 `function town_casino(`；現金淨變化本來就是 0）、新建／刪除角色（不是 UPDATE）。照記：`town_casino_state` 買賣籌碼、`town_tick` 離線結算、`town_act` 等所有其他路徑。
+- 類別（`town_ledger_cat(fn)`）：work 打工與日常、casino 賭場、rent 房租稅金、trade 買賣與升級、aid 補助與獎勵、move 搬遷、other 其他；比對順序 casino → move → rent → trade → aid → work，新增函式沒列就落在 other。
+- 保留 30 天：pg_cron `town-ledger-clean` 每天 19:40 UTC（台灣 03:40）跑 `town_ledger_clean()`，每次最多刪 20 萬筆；沒放在觸發器裡，避免拖慢熱路徑。估算：一筆約 90 bytes＋索引約 130 bytes；每人每天約 300 次改錢 × 30 天 ≈ 9000 筆 ≈ 1.2MB，20 個活躍玩家約 25MB、100 人約 120MB。
+- RPC `town_ledger(rid,pin,op,num,cur)`：`view` 自己最近 `num` 筆（預設 50、最多 200，`cur` 為 id 游標翻頁），每筆帶 `ev`（同交易 `town_events` 訊息前 80 字，用 `town_id+actor+at=txat` 對）；`sum` 近 `num` 天（預設 7、最多 30）按類別收支。只看自己，鎮長也不行；不改任何資料。
+- 前端：選單「🧾 錢的流水帳」→ `ledgerModal`（近 7 天收入／支出、類別橫條、逐筆清單、載入更多）；SQL 沒套用時 PostgREST 回 404／schema cache，畫面顯示「流水帳還沒開放」。畫面測試情境 `modal-ledger`、`modal-ledger-more`（只用 `--only`）。
