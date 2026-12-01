@@ -389,7 +389,7 @@ const PEV={
 const JT={restaurant:"分一盤點心",market:"逛特價區",cafe:"喝下午茶",cinema:"看電影",gym:"互相打氣練一組",park:"散步",plaza:"看街頭表演",office:"趕進度",arena:"看比賽",stock:"研究股票",rafi:"一起摸魚",carshop:"看車",slaughter:"探險"};
 
 // 更新通知：每次改版都要在最前面加一則（新的在前）。id 不可重複，11/17 起 1～3 條、每條 ≤ 18 字的簡述。
-const UPDATES=[{id:"polish-1201",date:"12/01",title:"小細節修正",items:["新手橫幅不再擋住按鈕","餐廳說明不被截字"]},{id:"invite-1126",date:"11/26",title:"邀請更方便",items:["可分享、只複製連結或邀請碼","手機主畫面也能換小鎮"]},{id:"home-move-1126",date:"11/26",title:"可以搬家了",items:["不動產公司按「搬家」","搬到鎮上的空位 $40,000","家具莊園全帶走"]},{id:"polish-1126",date:"11/26",title:"小細節修正",items:["選中的卡片說明字看得清","活動橫幅不截字、不壓彈窗","新手提示不再和選單搶畫面"]},
+const UPDATES=[{id:"farmap-1201",date:"12/01",title:"全鎮地圖放大",items:["手機看全鎮更大、更清楚","可以拖曳看其他區"]},{id:"polish-1201",date:"12/01",title:"小細節修正",items:["新手橫幅不再擋住按鈕","餐廳說明不被截字"]},{id:"invite-1126",date:"11/26",title:"邀請更方便",items:["可分享、只複製連結或邀請碼","手機主畫面也能換小鎮"]},{id:"home-move-1126",date:"11/26",title:"可以搬家了",items:["不動產公司按「搬家」","搬到鎮上的空位 $40,000","家具莊園全帶走"]},{id:"polish-1126",date:"11/26",title:"小細節修正",items:["選中的卡片說明字看得清","活動橫幅不截字、不壓彈窗","新手提示不再和選單搶畫面"]},
   {id:"btn-style-1125",date:"11/25",title:"按鈕換新造型",items:["看全鎮、回家改成藍色像素鈕"]},
   {id:"tablet-feed-1125",date:"11/25",title:"平板動態頁修好",items:["平板的動態、排行改全螢幕顯示"]},
   {id:"ux-fix-1125",date:"11/25",title:"新手與面板更清爽",items:["新手彈窗不再疊在一起","個性、願望可稍後選","走路中可按「停下」"]},
@@ -2433,7 +2433,7 @@ const isMob=()=>matchMedia("(max-width:700px)").matches;const isPC=()=>matchMedi
 function resize(){const box=$("stage");dpr=Math.min(2,devicePixelRatio||1);W=box.clientWidth;Hh=(isMob()||isPC())?Math.round(box.clientHeight||innerHeight):Math.round(Math.min(innerHeight*.58,Math.max(300,W*.8)));cv.width=W*dpr;cv.height=Hh*dpr;cv.style.height=Hh+"px";
  // 平常地圖要填滿畫面（不留黑邊）；按「看全鎮」才縮到看得到整個鎮
  const fit=Math.min(W/(COLS*T),Hh/(mapRows()*T)),cover=Math.max(W/(COLS*T),Hh/(mapRows()*T));cam.minS=zoomFar?fit:cover;const def=W/((W<600?11:19)*T);cam.maxS=def*2.5;
- if(!cam.user)cam.s=zoomFar?cam.minS:def;cam.s=snapS(clamp(cam.s,cam.minS,cam.maxS))}
+ const farS=W<Hh&&W<700?Math.min(Math.max(cam.minS,fit*3),Hh*.92/(mapRows()*T)):cam.minS;if(!cam.user)cam.s=zoomFar?farS:def;cam.s=snapS(clamp(cam.s,cam.minS,cam.maxS))}
 if(window.visualViewport)visualViewport.addEventListener("resize",resize);
 // iPhone Safari：避免兩指縮放到整個網頁
 document.addEventListener("gesturestart",e=>e.preventDefault());
