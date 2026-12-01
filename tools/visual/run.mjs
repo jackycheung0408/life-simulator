@@ -218,6 +218,7 @@ for(const [w,h] of SIZES){
   p.on("console",m=>{if(m.type()=="error"&&!/Failed to load resource|favicon/.test(m.text()))errs.push(m.text().slice(0,120))});p.on("pageerror",e=>errs.push("pageerror: "+String(e.message).slice(0,120)+" @"+String(e.stack||"").split("\n")[1]));
   try{
    await p.addInitScript(()=>{try{if(!sessionStorage.getItem("nb"))localStorage.setItem("town-tips","1");localStorage.setItem("town-mine",JSON.stringify([{tid:"MOCK01",name:"測試小鎮",rid:1,pin:"1111",me:"阿明",at:Date.now()}]))}catch(e){}});
+   {const d=new Date();d.setHours(14,0,0,0);await p.clock.setFixedTime(d)} // 固定在當天下午 2 點，地圖明暗才不會隨真實時間變（基準圖都以此為準）
    await p.goto(BASE);await p.waitForSelector("#acts button,#panel",{timeout:8000}).catch(()=>{});await p.waitForTimeout(800);
    // 改假資料庫再重載
    await p.evaluate(m=>{const db=JSON.parse(sessionStorage.getItem("mockdb"));const r=db.res.find(x=>x.id==1);r.items=r.items||{};r.items.tr=[];r.items.wish={k:"none",m:0};r.items.at={init:1,st:0,ag:0,ch:0,iq:0,lk:0};const f=eval("("+m+")");f(r);sessionStorage.setItem("mockdb",JSON.stringify(db))},sc.mut.toString());
