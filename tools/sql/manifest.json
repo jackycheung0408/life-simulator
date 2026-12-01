@@ -1426,6 +1426,23 @@
     "town_story.sql"
    ],
    "note": "主線回滾實測"
+  },
+  {
+   "file": "town_flag.sql",
+   "kind": "patch",
+   "needs": [
+    "town.sql",
+    "town_move.sql"
+   ],
+   "note": "鎮旗外觀（layout.flag 1～16、RPC town_flag，只有鎮長能改；純外觀）"
+  },
+  {
+   "file": "town_flag_test.sql",
+   "kind": "test",
+   "needs": [
+    "town_flag.sql"
+   ],
+   "note": "鎮旗回滾實測"
   }
  ]
 }
