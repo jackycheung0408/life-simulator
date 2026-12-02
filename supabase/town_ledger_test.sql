@@ -50,7 +50,7 @@ begin
     (select count(*) from json_array_elements(jb->'rows') e where (e->>'id')::bigint in (select id from public.town_ledger where rid = a)) || '（應 0）' ||
     '；甲看到乙的=' || (select count(*) from json_array_elements(j->'rows') e where (e->>'id')::bigint in (select id from public.town_ledger where rid = b)) || '（應 0）' || E'\n';
   rep := rep || 'view 第一筆 keys=' || (select string_agg(k, ',') from json_object_keys((j->'rows'->0)) k) || E'\n';
-  rep := rep || 'view 錯密碼=' || coalesce((public.town_ledger(a,'bad','view'))::text, 'null') || E'\n';
+  begin perform public.town_ledger(a,'bad','view'); rep := rep || 'view 錯密碼沒擋 BAD' || E'\n'; exception when others then rep := rep || 'view 錯密碼：' || sqlerrm || ' OK' || E'\n'; end;
   j2 := public.town_ledger(a,'x','view',2);
   rep := rep || 'view num=2：' || json_array_length(j2->'rows') || ' 筆 more=' || (j2->>'more') || '；翻頁 cur=' || (j2->'rows'->1->>'id') || '：下一頁第一筆 id=' || ((public.town_ledger(a,'x','view',2,(j2->'rows'->1->>'id')::bigint))->'rows'->0->>'id') || '（應 < ' || (j2->'rows'->1->>'id') || '）' || E'\n';
   begin perform public.town_ledger(a,'x','xx'); rep := rep || '未知 op 沒擋 BAD' || E'\n'; exception when others then rep := rep || '未知 op：' || sqlerrm || ' OK' || E'\n'; end;
