@@ -389,7 +389,7 @@ const PEV={
 const JT={restaurant:"分一盤點心",market:"逛特價區",cafe:"喝下午茶",cinema:"看電影",gym:"互相打氣練一組",park:"散步",plaza:"看街頭表演",office:"趕進度",arena:"看比賽",stock:"研究股票",rafi:"一起摸魚",carshop:"看車",slaughter:"探險"};
 
 // 更新通知：每次改版都要在最前面加一則（新的在前）。id 不可重複，11/17 起 1～3 條、每條 ≤ 18 字的簡述。
-const UPDATES=[{id:"ledger-1201",date:"12/01",title:"錢的流水帳",items:["選單可看每筆收支","按類別看近 7 天"]},{id:"sup-polish-1201",date:"12/01",title:"鎮旗更好選",items:["鎮旗標上顏色與圖案名","贊助入口移到選單上方"]},{id:"flag-1201",date:"12/01",title:"鎮旗與贊助",items:["鎮長可選 16 種鎮旗","選單新增「請喝杯飲料」"]},{id:"farmap-1201",date:"12/01",title:"全鎮地圖放大",items:["手機看全鎮更大、更清楚","可以拖曳看其他區"]},{id:"polish-1201",date:"12/01",title:"小細節修正",items:["新手橫幅不再擋住按鈕","餐廳說明不被截字"]},{id:"invite-1126",date:"11/26",title:"邀請更方便",items:["可分享、只複製連結或邀請碼","手機主畫面也能換小鎮"]},{id:"home-move-1126",date:"11/26",title:"可以搬家了",items:["不動產公司按「搬家」","搬到鎮上的空位 $40,000","家具莊園全帶走"]},{id:"polish-1126",date:"11/26",title:"小細節修正",items:["選中的卡片說明字看得清","活動橫幅不截字、不壓彈窗","新手提示不再和選單搶畫面"]},
+const UPDATES=[{id:"invite-direct-1203",date:"12/03",title:"邀請連結更好進",items:["點連結直接填名字搬進來"]},{id:"ledger-1201",date:"12/01",title:"錢的流水帳",items:["選單可看每筆收支","按類別看近 7 天"]},{id:"sup-polish-1201",date:"12/01",title:"鎮旗更好選",items:["鎮旗標上顏色與圖案名","贊助入口移到選單上方"]},{id:"flag-1201",date:"12/01",title:"鎮旗與贊助",items:["鎮長可選 16 種鎮旗","選單新增「請喝杯飲料」"]},{id:"farmap-1201",date:"12/01",title:"全鎮地圖放大",items:["手機看全鎮更大、更清楚","可以拖曳看其他區"]},{id:"polish-1201",date:"12/01",title:"小細節修正",items:["新手橫幅不再擋住按鈕","餐廳說明不被截字"]},{id:"invite-1126",date:"11/26",title:"邀請更方便",items:["可分享、只複製連結或邀請碼","手機主畫面也能換小鎮"]},{id:"home-move-1126",date:"11/26",title:"可以搬家了",items:["不動產公司按「搬家」","搬到鎮上的空位 $40,000","家具莊園全帶走"]},{id:"polish-1126",date:"11/26",title:"小細節修正",items:["選中的卡片說明字看得清","活動橫幅不截字、不壓彈窗","新手提示不再和選單搶畫面"]},
   {id:"btn-style-1125",date:"11/25",title:"按鈕換新造型",items:["看全鎮、回家改成藍色像素鈕"]},
   {id:"tablet-feed-1125",date:"11/25",title:"平板動態頁修好",items:["平板的動態、排行改全螢幕顯示"]},
   {id:"ux-fix-1125",date:"11/25",title:"新手與面板更清爽",items:["新手彈窗不再疊在一起","個性、願望可稍後選","走路中可按「停下」"]},
@@ -727,7 +727,7 @@ const SKIN=["#f1c9a5","#e0ac7e","#c68a5a","#8d5a3a"],HAIR=["#222222","#5a3a1a","
 const rp=a=>a[Math.floor(Math.random()*a.length)];
 const randLook=()=>({skin:rp(SKIN),hair:rp(HAIR),shirt:rp(SHIRT),style:rp(["短髮","長髮","馬尾","捲髮","瀏海"]),eyes:rp(["圓眼","瞇眼","眼鏡"]),top:rp(["T恤","帽T","襯衫"]),pants:rp(["#2b2b3a","#3b5a8a","#6b4a2b"]),bottom:rp(["長褲","短褲","裙子"]),acc:"無"});
 const QS=new URLSearchParams(location.search),TID=(QS.get("t")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8);
-{const i=(QS.get("i")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8);if(i&&TID){try{sessionStorage.setItem("town-inv-"+TID,i)}catch(e){}history.replaceState(null,"","?t="+TID)}}
+let INV_FIRST=false;{const i=(QS.get("i")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8);if(i&&TID){INV_FIRST=true;try{sessionStorage.setItem("town-inv-"+TID,i)}catch(e){}history.replaceState(null,"","?t="+TID)}}
 let CUR="$";// 全小鎮統一用「$」（豬幣），不再讓鎮長選貨幣；程式字串仍寫 €，pxify 會換成 $
 let S=null,R={},offset=0,me=null,pin=null,sel=null,zoomFar=false,camFree=false,busy=false,lastSeen=null;
 const walkers={};// 每個人畫面上的位置與正在走的路
@@ -883,7 +883,7 @@ function joinStep(){const free=[];for(let s=0;s<12;s++)if(!bySlot(s))free.push(s
  $("lg").innerHTML=`${LP.scene(1)}${LP.stepBar(2)}<p><b>搬進${esc(S.town.name)}</b></p><label class="lpcode">邀請碼（問鎮長）<input id="inv" maxlength="8" autocomplete="off" style="text-transform:uppercase" value="${esc(savedInv())}"></label>
   <label>你的名字<input id="mn" maxlength="12"></label>
   <p class="mut" style="margin:10px 0 4px">搬進來會在 ${houseName(slot)} 新蓋一間你的家</p>
-  <div id="lk"></div><p class="err" id="lerr"></p><div class="row"><button id="back">← 返回</button><button class="pri" id="go">搬進去</button></div>`;
+  <div id="lk"></div><p class="err" id="lerr"></p><div class="row"><button id="back">${INV_FIRST?"我已經住這裡":"← 返回"}</button><button class="pri" id="go">搬進去</button></div>`;
  lookPicker($("lk"),look,l=>look=l);$("back").onclick=townLogin;
  $("go").onclick=async()=>{const inv=$("inv").value.trim().toUpperCase(),mn=$("mn").value.trim(),p=newKey();
   if(!inv){$("lerr").textContent="先填鎮長給你的邀請碼";return}if(!mn){$("lerr").textContent="再填你的名字，鎮上大家會這樣叫你";return}
@@ -3055,7 +3055,7 @@ const slow=0;
 (async()=>{if(!TID){clearTimeout(slow);const l=mine();if(standalone&&l.length==1){go(l[0].tid);return}landing();return}
  LP.stage&&LP.stage(2);try{await refresh()}catch(e){LP.stage&&LP.stage(0);clearTimeout(slow);$("lg").innerHTML=`<h2>進不去這個小鎮</h2><p class="err">${esc(e.message)}</p><p class="mut">網路正常的話，可能是小鎮代碼打錯了。</p><div class="row" style="justify-content:flex-start"><button class="pri" id="retry3">再試一次</button><button id="home3">回小豬鎮首頁</button></div>`;$("home3").onclick=()=>go("");$("retry3").onclick=()=>location.reload();return}clearTimeout(slow);
  const a=mine().find(x=>x.tid==TID);
- if(a&&a.pin&&R[a.rid]){LP.stage&&LP.stage(3);try{const res=await rpc("town_login",{rid:a.rid,pin:a.pin});me=a.rid;pin=a.pin;lastSeen=res.last_seen;await enter()}catch(e){if(me||/連不上|網路|fetch|Failed|Load failed/i.test(e.message||"")){$("login").classList.remove("hide");$("lg").innerHTML=`<h2>暫時進不去</h2><p class="err">${esc(e.message||e)}</p><p class="mut">你的登入還在，不用重輸邀請碼，再試一次就好。</p><div class="row" style="justify-content:flex-start"><button class="pri" id="retry4">再試一次</button></div>`;$("retry4").onclick=()=>location.reload()}else townLogin()}}else townLogin();
+ if(a&&a.pin&&R[a.rid]){LP.stage&&LP.stage(3);try{const res=await rpc("town_login",{rid:a.rid,pin:a.pin});me=a.rid;pin=a.pin;lastSeen=res.last_seen;await enter()}catch(e){if(me||/連不上|網路|fetch|Failed|Load failed/i.test(e.message||"")){$("login").classList.remove("hide");$("lg").innerHTML=`<h2>暫時進不去</h2><p class="err">${esc(e.message||e)}</p><p class="mut">你的登入還在，不用重輸邀請碼，再試一次就好。</p><div class="row" style="justify-content:flex-start"><button class="pri" id="retry4">再試一次</button></div>`;$("retry4").onclick=()=>location.reload()}else townLogin()}}else if(INV_FIRST&&savedInv()&&Object.keys(R).length<12)joinStep();else townLogin();
  setInterval(()=>{if(document.visibilityState=="visible"&&S){touchMine();refresh().catch(()=>{})}},15000);setInterval(pePoll,20000)})();
 }
 
