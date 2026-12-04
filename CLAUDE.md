@@ -3,10 +3,17 @@
 純靜態網站，推到 main 就由 GitHub Pages 部署：https://jackycheung0408.github.io/life-simulator/（根目錄是三個遊戲的入口導覽頁 `index.html`／`hub/index.html`，小豬鎮在 `town/`，`football/` 只剩轉址頁）
 
 > 這個遊戲和另外兩個已拆成各自的 GitHub repo（2026-11 拆分；原本同在 `jackycheung0408/life-simulator`）：
-> - 小豬鎮（含入口導覽頁）：`jackycheung0408/life-simulator`，網址 `https://jackycheung0408.github.io/life-simulator/town/`（網址不變，玩家從主畫面開 web app）
+> - 小豬鎮（含入口導覽頁）：`jackycheung0408/life-simulator`，網址 `https://jackycheung0408.github.io/playground/town/`（網址不變，玩家從主畫面開 web app）
 > - 足球員模擬器：`jackycheung0408/football-life`，網址 `https://jackycheung0408.github.io/football-life/`
 > - 人生模擬器：`jackycheung0408/life-sim`，網址 `https://jackycheung0408.github.io/life-sim/`
 > 三個遊戲共用同一個 Supabase 專案 `gerqdagicybtyilihvvm`（各 repo 的 `supabase/` 只放自己那一份 SQL，見 `docs/supabase-shared.md`）和同一個網站網域（`jackycheung0408.github.io`，所以瀏覽器的 localStorage 存檔跨 repo 仍共用；各遊戲的鍵都有前綴 `life-`／`fb-`／`town-`，不要改名）。
+
+## ⚠️ 2026-12-04 搬家：小豬鎮程式碼現在在 playground repo
+- **小豬鎮前端（`town.js`、`index.html`、`version.json` 等）的正本在 `jackycheung0408/playground` 的 `town/`，本機 `~/Documents/sim-games/playground/town/`，網址 `https://jackycheung0408.github.io/playground/town/`。改這裡，不要改本 repo 的 `town/`**（本 repo 的 `town/index.html`、`sw.js` 已改成轉址，其他舊檔只是殘留，不會被載入）。
+- 本 repo 仍放：`tools/`、`supabase/`、`docs/`、這份 CLAUDE.md、`/ship-town`。工具已接好 playground：`node tools/town-bump.mjs`（改 `../playground/town`）、`node tools/town-test.mjs`（複製 playground 的 town 到暫存資料夾，連結本 repo 的 supabase／tools／hub 後跑 `test.js`）。可用環境變數 `TOWN_DIR` 指定別的資料夾。
+- 推送：程式碼在 playground repo 內 commit／`git pull --rebase`／push（push 一推就部署）；文件、SQL、工具在本 repo 另外推。兩邊是不同的 repo，commit 不要混。
+- **還沒接好（用到再修，路徑要改成 `../playground/town`）：** `tools/visual/*`（畫面測試）、`tools/stress/stress.mjs`、`tools/town-rules-doc.mjs`、`tools/music-preview.html`。
+- 下面舊文中的 `town/` 路徑，一律讀成 `playground/town/`。
 
 ## 規則
 - 全遊戲（含入口導覽頁）維持像素風：Cubic 11（11／16.5／22px）、不用圓角（`clip-path` 4px 階梯）、不用模糊陰影與漸層，詳見「像素風規則」
@@ -20,7 +27,7 @@
 - 改了檔案分工、部署流程或規則，就順手更新這份 CLAUDE.md（使用者不想手動維護）
 - Supabase 專案 gerqdagicybtyilihvvm（三個遊戲共用）；SQL 放在 `supabase/`
 - **新功能、改 SQL、改經濟數值、改 10 個檔案以上：先讀對應的 `docs/` 主題檔，列計畫給使用者批准，批准後才動手**（改字、調小數值、修明顯 bug 不用）
-- 每個任務要有驗收方式：改邏輯跑 `node town/test.js`；改版面跑 `tools/visual`；改 SQL 先 `sql.py check`，要有回滾實測。沒有驗收方式就先補，再開工
+- 每個任務要有驗收方式：改邏輯跑 `node tools/town-test.mjs`；改版面跑 `tools/visual`；改 SQL 先 `sql.py check`，要有回滾實測。沒有驗收方式就先補，再開工
 - 改版收尾用 `/ship-town`（bump 版號、加更新通知、跑測試、`git pull --rebase`、推送）
 
 ## 開發流程細節（開工前讀 `docs/dev-workflow.md`）
@@ -29,20 +36,20 @@
 - 自動畫面測試（`tools/visual`）：改版面後必跑 `cd tools/visual && npm run visual`
 
 ## 更新通知（每次改版必做）
-- **每次改版（玩家看得到的改動）都要在 `town/town.js` 的 `UPDATES` 最前面加一則**：`{id, date, title, items:[1～3 條]}`，id 不可重複，繁體中文。**要簡述（使用者有 ADHD，要一眼讀完）：標題 ≤ 10 字、每條 ≤ 18 字，只講玩家看得到、能用的差別；不寫原因、技術名詞、數值細節、更新後怎麼做；相近的改動合成一則**（11/17 起；舊條目 3～6 條不動）。`node town/test.js` 會檢查。
+- **每次改版（玩家看得到的改動）都要在 `town/town.js` 的 `UPDATES` 最前面加一則**：`{id, date, title, items:[1～3 條]}`，id 不可重複，繁體中文。**要簡述（使用者有 ADHD，要一眼讀完）：標題 ≤ 10 字、每條 ≤ 18 字，只講玩家看得到、能用的差別；不寫原因、技術名詞、數值細節、更新後怎麼做；相近的改動合成一則**（11/17 起；舊條目 3～6 條不動）。`node tools/town-test.mjs` 會檢查。
 - 玩家上線時彈「小鎮更新了」：已看過的 id 存在瀏覽器 localStorage（`town_ups_<角色id>`），沒有紀錄的舊玩家只彈最新一則，之後最多一次彈 3 則；選單「更新紀錄」可看全部。不需要 SQL。
 
 ## 測試與部署（重要）
-- 前端路線測試：`node town/test.js`（所有房子數量下每個設施走得到）。
+- 前端路線測試：`node tools/town-test.mjs`（所有房子數量下每個設施走得到）。
 - 改了 `town.js` 或 `icons.js`：跑 `node tools/town-bump.mjs`（`?v=` 加 1 並同步 `version.json`，icons 有改加 `--icons`）。
-- 推上去前先 `git pull --rebase`（可能有別的 session 也在改這個資料夾）。pre-push（`.githooks/pre-push`，`git config core.hooksPath .githooks` 啟用）會跑 `node town/test.js`。
+- 推上去前先 `git pull --rebase`（可能有別的 session 也在改這個資料夾）。pre-push（`.githooks/pre-push`，`git config core.hooksPath .githooks` 啟用）會跑 `node tools/town-test.mjs`。
 - SQL 不會自動套用：到 Supabase SQL Editor，抓 `raw.githubusercontent.com/jackycheung0408/life-simulator/<commit>/supabase/town.sql`，用 `monaco.editor.getModels()[0].setValue(...)` 貼上，按 ⌘↵，確認「Potential issue」對話框後執行。
 - 資料庫實測：在同一段 SQL 後面接一個 `do $$ ... $$` 區塊（建測試鎮、呼叫 `town_act`、把結果寫進 `zz_town_test`、最後 `delete from town_towns`），看完結果就 `drop table zz_town_test`。plpgsql 變數不要和欄位／參數同名。
 - **改 SQL 要特別小心**：一個語法錯就讓正式站所有人動不了（出過一次）。有 `= any(...)` 這類寫法先用小函式包起來測。
 - 畫面測試：`tools/town-mock.js` 是假資料庫。複製 `town/` 到暫存資料夾，在 `index.html` 內嵌腳本的 `add("icons.js?v=…")` 前面加 `add("mock.js?v=N")`（首頁腳本是動態載入的，見「首頁與登入畫面」），用 `python3 -m http.server` 開，網址 `?t=MOCK01`。不要在正式站建帳號或填密碼。**2026-11-17 補充：首頁內嵌腳本會先用真的 `fetch` 預取 `town_state`，所以 mock 要放在複本 `index.html` 的 `<head>` 最前面當阻塞腳本（`<script src="mock.js?v=N"></script>`），只放在 `add("icons.js")` 前面會來不及接手、顯示「找不到這個小鎮」；進去後選角色、邀請碼填 `ABC123`。**
 
 ## 省 token 建議
-一個大功能一個對話；先讀這份檔再動手；改字／調數值可用較小的模型；少截圖，優先用 `node town/test.js` 與 SQL 實測。
+一個大功能一個對話；先讀這份檔再動手；改字／調數值可用較小的模型；少截圖，優先用 `node tools/town-test.mjs` 與 SQL 實測。
 
 ## 改檔習慣
 - 中文 Python heredoc 容易出現編碼錯誤：先寫成 .py 檔，再用 `exec(compile(open(f,encoding="utf-8").read(),"p","exec"))` 執行

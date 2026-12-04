@@ -1,2 +1,2 @@
 #!/bin/sh
-node town/test.js
+node tools/town-test.mjs

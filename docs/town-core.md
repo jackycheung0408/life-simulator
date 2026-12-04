@@ -44,7 +44,7 @@
 
 
 ## 備份、壓測、錯誤紀錄（2026-11-24）
-- **備份**（Free 方案無內建備份）：`tools/backup/`（`backup.sh` pg_dump→加密→保留 14 份、`verify-backup.sh`、`restore-drill.md`、launchd plist 範例、`tables.txt`）。連線字串／密語放使用者 `~/.config/town-backup.env`，**不進 repo**；`node tools/backup/verify-tables.mjs` 比對 `supabase/*.sql` 的新表（`node town/test.js` 會跑）。新增表要加進 `tables.txt`。
+- **備份**（Free 方案無內建備份）：`tools/backup/`（`backup.sh` pg_dump→加密→保留 14 份、`verify-backup.sh`、`restore-drill.md`、launchd plist 範例、`tables.txt`）。連線字串／密語放使用者 `~/.config/town-backup.env`，**不進 repo**；`node tools/backup/verify-tables.mjs` 比對 `supabase/*.sql` 的新表（`node tools/town-test.mjs` 會跑）。新增表要加進 `tables.txt`。
 - **壓測**：`supabase/town_stress_test.sql`（108 人回滾實測，貼 SQL Editor）、`node tools/stress/stress.mjs`（負載模型）；`town_state` 瘦身設計見 `docs/town-state-slimming.md`（尚未改）。每鎮上限 12 人。
 - **錯誤紀錄**：`supabase/town_errlog.sql`（表、限速每 ua 每分鐘 3 筆、截 300 字、遮 Email／網址參數、2% 機率清 7 天前；`town_errlog_view` 鎮長用）；前端 `ERR`（town.js，不走 `rpc()`）、鎮長面板「錯誤紀錄」。實測 `town_errlog_test.sql`。
 

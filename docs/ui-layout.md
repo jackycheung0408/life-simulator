@@ -10,7 +10,7 @@
 - 像素字型 Cubic 11 只在 11／16.5／22px 清楚，別用其他字級；字距保持 0。
 - 手機（≤700px）分四塊：狀態列（`#needs`）、工具列（`#strip` + `.tools`）、地圖（`#stage`）、底部抽屜（`#panel`，有收起鈕）。
 - 數值欄只在內容有變時重畫（`lastNeeds`），不要讓它閃。
-- **狀態條的「條」不能被壓扁**：`body.ingame .need` 是固定高度（`--hud`）的直排 flex，圖示格 `span` 曾因行高 24.75px（16.5px×1.5）擠掉 `i` 條，條被壓成 2px、填色 0px，看起來像「能力條不見」。現在 `span` 固定 16px 高、`i` `flex:none` 6px；錢格在遊戲中（`body.ingame`）只顯示數字（貨幣符號 `u.cu` 隱藏、完整金額在 title），手機 `--hud` 為 64px 才放得下第二行禮物／零食；`#strip` 右緣用 mask 淡出提示可滑動；面板分組標題自己家門口不是「在他家」（`dg` 排除 `home:`+自己）。改狀態列內容或字級後要用 `getBoundingClientRect` 量 `.need i` 高度，`node town/test.js` 會檢查這兩條 CSS 還在。
+- **狀態條的「條」不能被壓扁**：`body.ingame .need` 是固定高度（`--hud`）的直排 flex，圖示格 `span` 曾因行高 24.75px（16.5px×1.5）擠掉 `i` 條，條被壓成 2px、填色 0px，看起來像「能力條不見」。現在 `span` 固定 16px 高、`i` `flex:none` 6px；錢格在遊戲中（`body.ingame`）只顯示數字（貨幣符號 `u.cu` 隱藏、完整金額在 title），手機 `--hud` 為 64px 才放得下第二行禮物／零食；`#strip` 右緣用 mask 淡出提示可滑動；面板分組標題自己家門口不是「在他家」（`dg` 排除 `home:`+自己）。改狀態列內容或字級後要用 `getBoundingClientRect` 量 `.need i` 高度，`node tools/town-test.mjs` 會檢查這兩條 CSS 還在。
 - 手機觸控：按鈕高度 ≥ 44px（工具列 `--tb:52px`、`#strip` 與 `.tools` 的按鈕 44px、`#grip`、`#menuClose`）；`#strip` 寬度要預留 `.tools` 的寬（目前 `calc(100% - 184px)`），改了工具列按鈕要重量。modal 裡用 `class="act"` 的選項按鈕（`choiceModal`）由 `#mbody button.act` 排版，標題與說明上下兩行。字距一律 0（`.dsec` 已改）。狀態列錢格（`.need.money`）寬只有約 49px：≥10000 顯示 `12.3k`，禮物／零食數量換行顯示，格子用 `minmax(0,1fr)` 防止撐開。iPhone Safari 底部工具列區域會露出頁面底色，不是排版錯誤。
 
 ## PC 版（2026-11-17，≥ 900px；手機 ≤ 700px 完全不動）
@@ -41,7 +41,7 @@
 - 尚未做：其餘標籤縮短與合併（小睡／睡覺）、室內舞台按內容放大、PC 橫向版細修。
 
 ## 背景音樂 v2（2026-11-24，純前端）
-- `town/music.js`（≤30KB）：資料化的原創流行風格曲＋程式合成引擎（多聲部：方波／電鋼琴／吉他／鋼琴／貝斯／pad／鈴／琶音、鼓組、殘響、dotted-8th 延遲、壓縮器、swing、隨機變奏與程式生成旋律）。**由 `sfx.js` 在音樂開啟後才動態載入（`index.html` 不可載入它，test.js 擋）**。主題 `street`（街上白天）、`cafe`（咖啡廳，爵士 7th）、`night`（20～6 點，小調 pad＋鈴）；格式說明見 music.js 檔頭。新增主題＝加一個 `TH` 物件，`node town/test.js` 會檢查格式。
+- `town/music.js`（≤30KB）：資料化的原創流行風格曲＋程式合成引擎（多聲部：方波／電鋼琴／吉他／鋼琴／貝斯／pad／鈴／琶音、鼓組、殘響、dotted-8th 延遲、壓縮器、swing、隨機變奏與程式生成旋律）。**由 `sfx.js` 在音樂開啟後才動態載入（`index.html` 不可載入它，test.js 擋）**。主題 `street`（街上白天）、`cafe`（咖啡廳，爵士 7th）、`night`（20～6 點，小調 pad＋鈴）；格式說明見 music.js 檔頭。新增主題＝加一個 `TH` 物件，`node tools/town-test.mjs` 會檢查格式。
 - **不得使用或翻奏現成流行歌**（旋律受版權保護）；只做原創、流行和弦進行（I–V–vi–IV、vi–IV–I–V）。外部 CC0 真曲要逐首查授權並經使用者核准才可進 repo。
 - 自適應：`town.js` 每 5 秒 `SFX.ctx({mood,crowd,place})`；心情 sad／low 只留貝斯＋pad、慢 10%；happy 加琶音、快 4%；同地點人數 ≥2 加 hat、≥3 加鼓、≥5 旋律加厚且快 5%。在咖啡廳切咖啡廳曲，夜間夜晚曲（切換在小節組邊界）。
 - 本機試聽：瀏覽器開 `tools/music-preview.html`（每主題一顆鈕，可調心情與人數）。沒有真人試聽過，音質評估靠 Playwright 量測 RMS／peak 無爆音。
@@ -54,8 +54,8 @@
 
 ## 按鈕效果與門檻（2026-11-18，純前端）
 - 面板磚（`tile()`）高 76px：圖示、名稱、下方「晶片列」（`.fr`）。晶片＝12px 像素圖示（沿用需求 emoji：🍚飽足⚡精力🚽膀胱🛁清潔🎉心情💰錢💗好感💪體能）＋帶號數字；綠＋紅－錢黃；手機最多 2 顆、PC 3 顆。未滿足的門檻（需$N、精力≥N、冷卻剩餘）以紅標籤放最前（＋1 顆晶片）；已滿足不顯示；磚上不再有右上角價格。
-- **資料單一來源是 `town/town.js` 頂層的 `RULES`**（`/*RULES:START*/` 到 `/*RULES:END*/`）：每列 `k／m（標籤比對或 "fac:代號"）／fx／need／p／sql／chk`；晶片、門檻、長按卡、設施 `FAC` 的價格與說明都從它取，沒有規則的按鈕不顯示晶片（`nofx:1`、`NOFXRE`，或列在 `RULES_TODO` 待確認）。**改互動數值只改 `RULES`＋對應 SQL，再跑 `node tools/town-rules-doc.mjs`**（重寫下方「按鈕效果表」標記區）。`node town/test.js` 檢查 `sql` 檔與字串存在、`chk` 正規式從 SQL 抽出的數字與前端一致、每顆 `btn()` 要有規則或在清單內。
-- 長按（手機 400ms）／PC hover（350ms）開 `#fxcard`：完整副標、所有效果、所有門檻（可／要）；不用 `title`、不擋點擊、點別處關閉。`node town/test.js` 檢查 `parseFx` 樣式。
+- **資料單一來源是 `town/town.js` 頂層的 `RULES`**（`/*RULES:START*/` 到 `/*RULES:END*/`）：每列 `k／m（標籤比對或 "fac:代號"）／fx／need／p／sql／chk`；晶片、門檻、長按卡、設施 `FAC` 的價格與說明都從它取，沒有規則的按鈕不顯示晶片（`nofx:1`、`NOFXRE`，或列在 `RULES_TODO` 待確認）。**改互動數值只改 `RULES`＋對應 SQL，再跑 `node tools/town-rules-doc.mjs`**（重寫下方「按鈕效果表」標記區）。`node tools/town-test.mjs` 檢查 `sql` 檔與字串存在、`chk` 正規式從 SQL 抽出的數字與前端一致、每顆 `btn()` 要有規則或在清單內。
+- 長按（手機 400ms）／PC hover（350ms）開 `#fxcard`：完整副標、所有效果、所有門檻（可／要）；不用 `title`、不擋點擊、點別處關閉。`node tools/town-test.mjs` 檢查 `parseFx` 樣式。
 - 還沒做：RULES_TODO 清單裡的按鈕（叫醒、旅人、商人、自首、出院、場館升級各動作、朋友互動、惡趣味、牢裡其餘動作等）還沒對照 SQL 填規則。
 
 ### 按鈕效果表

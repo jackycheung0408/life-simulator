@@ -14,5 +14,5 @@
 
 ## 順序與風險
 - 先做 1＋2（SQL 改動小、可回滾實測 `town_stress_test.sql` 前後對比）；3、4 需要前端同步，舊客戶端要相容（新參數預設空 = 舊行為）。
-- 動 `town_state` 前必做：`town_stress_test.sql` 取基準 → 改 → 再量 → `node town/test.js`。**不得整份重貼 `town.sql`**（見 CLAUDE.md 的重套警告），用 pg_get_functiondef 就地改。
+- 動 `town_state` 前必做：`town_stress_test.sql` 取基準 → 改 → 再量 → `node tools/town-test.mjs`。**不得整份重貼 `town.sql`**（見 CLAUDE.md 的重套警告），用 pg_get_functiondef 就地改。
 - 判斷是否真要做：看實測 avg。若 `town_state` < 20ms 且玩家 < 300 鎮，1 號就夠。
