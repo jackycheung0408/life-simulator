@@ -12,7 +12,8 @@
 - **小豬鎮前端（`town.js`、`index.html`、`version.json` 等）的正本在 `jackycheung0408/playground` 的 `town/`，本機 `~/Documents/sim-games/playground/town/`，網址 `https://jackycheung0408.github.io/playground/town/`。改這裡，不要改本 repo 的 `town/`**（本 repo 的 `town/index.html`、`sw.js` 已改成轉址，其他舊檔只是殘留，不會被載入）。
 - 本 repo 仍放：`tools/`、`supabase/`、`docs/`、這份 CLAUDE.md、`/ship-town`。工具已接好 playground：`node tools/town-bump.mjs`（改 `../playground/town`）、`node tools/town-test.mjs`（複製 playground 的 town 到暫存資料夾，連結本 repo 的 supabase／tools／hub 後跑 `test.js`）。可用環境變數 `TOWN_DIR` 指定別的資料夾。
 - 推送：程式碼在 playground repo 內 commit／`git pull --rebase`／push（push 一推就部署）；文件、SQL、工具在本 repo 另外推。兩邊是不同的 repo，commit 不要混。
-- **還沒接好（用到再修，路徑要改成 `../playground/town`）：** `tools/visual/*`（畫面測試）、`tools/stress/stress.mjs`、`tools/town-rules-doc.mjs`、`tools/music-preview.html`。
+- **畫面測試已接好（2026-12-04）**：`tools/visual/*.mjs` 自動讀 `../playground/town`（`--head` 也是用 playground repo 的 git HEAD）；已跑 `--only in-townhall --size 390x844` 通過。v437～v439 後完整基準尚未重跑，第一次完整跑出差異要先確認是預期的版面變動再 `--update`。
+- **還沒接好（用到再修，路徑要改成 `../playground/town`）：** `tools/stress/stress.mjs`、`tools/town-rules-doc.mjs`、`tools/music-preview.html`。
 - 下面舊文中的 `town/` 路徑，一律讀成 `playground/town/`。
 
 ## 規則

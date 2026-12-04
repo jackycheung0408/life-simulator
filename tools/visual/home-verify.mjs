@@ -7,14 +7,14 @@ import path from "node:path";
 import os from "node:os";
 import {fileURLToPath} from "node:url";
 
-const HERE=path.dirname(fileURLToPath(import.meta.url)),ROOT=path.resolve(HERE,"../.."),
+const HERE=path.dirname(fileURLToPath(import.meta.url)),ROOT=path.resolve(HERE,"../.."),SRC_ROOT=((p)=>fs.existsSync(p+"/town/index.html")?p:ROOT)(path.resolve(HERE,"../../../playground")),
   args=process.argv.slice(2),UPDATE=args.includes("--update"),
   opt=k=>{const i=args.indexOf(k);return i>=0?args[i+1]:null},ONLY=opt("--only"),ONLYSZ=opt("--size"),
   DIFF_PCT=1.5; // 與基準圖差異像素 > 1.5% 才報
 const SIZES=[[390,844],[375,667],[430,932],[768,1024],[1366,768],[1920,1080]].filter(s=>!ONLYSZ||ONLYSZ==s.join("x"));
 // ---- 靜態伺服器（暫存複本，注入 mock）----
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"townvis-"));
-if(args.includes("--head")){execSync(`git -C "${ROOT}" archive HEAD town | tar -x -C "${tmp}"`);for(const f of fs.readdirSync(path.join(tmp,"town")))fs.renameSync(path.join(tmp,"town",f),path.join(tmp,f))}else fs.cpSync(path.join(ROOT,"town"),tmp,{recursive:true});
+if(args.includes("--head")){execSync(`git -C "${SRC_ROOT}" archive HEAD town | tar -x -C "${tmp}"`);for(const f of fs.readdirSync(path.join(tmp,"town")))fs.renameSync(path.join(tmp,"town",f),path.join(tmp,f))}else fs.cpSync(path.join(SRC_ROOT,"town"),tmp,{recursive:true});
 fs.copyFileSync(path.join(ROOT,"tools/town-mock.js"),path.join(tmp,"mock.js"));
 let html=fs.readFileSync(path.join(tmp,"index.html"),"utf8");
 if(process.env.VIS_PATCH)html=html.replace(/location\.href='(\w+\.html)'/g,"location.href=\\'$1\\'");

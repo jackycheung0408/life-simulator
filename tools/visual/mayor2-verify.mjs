@@ -2,9 +2,9 @@
 import {chromium} from "playwright";
 import http from "node:http";import fs from "node:fs";import path from "node:path";import os from "node:os";
 import {fileURLToPath} from "node:url";
-const HERE=path.dirname(fileURLToPath(import.meta.url)),ROOT=path.resolve(HERE,"../..");
+const HERE=path.dirname(fileURLToPath(import.meta.url)),ROOT=path.resolve(HERE,"../.."),SRC_ROOT=((p)=>fs.existsSync(p+"/town/index.html")?p:ROOT)(path.resolve(HERE,"../../../playground"));
 const OUT=path.join(HERE,"out",new Date().toISOString().slice(0,10));fs.mkdirSync(OUT,{recursive:true});
-const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"townm2-"));fs.cpSync(path.join(ROOT,"town"),tmp,{recursive:true});
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"townm2-"));fs.cpSync(path.join(SRC_ROOT,"town"),tmp,{recursive:true});
 fs.copyFileSync(path.join(ROOT,"tools/town-mock.js"),path.join(tmp,"mock.js"));
 let html=fs.readFileSync(path.join(tmp,"index.html"),"utf8");html=html.replace(/<head[^>]*>/,m=>m+'<script src="mock.js"></script>');fs.writeFileSync(path.join(tmp,"index.html"),html);
 const MIME={".html":"text/html",".js":"text/javascript",".json":"application/json",".woff2":"font/woff2",".css":"text/css",".png":"image/png",".svg":"image/svg+xml"};

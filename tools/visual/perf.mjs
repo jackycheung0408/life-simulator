@@ -1,9 +1,9 @@
 import {chromium} from "playwright";import http from "node:http";import {execSync} from "node:child_process";import fs from "node:fs";import path from "node:path";import os from "node:os";import {fileURLToPath} from "node:url";
-const HERE=path.dirname(fileURLToPath(import.meta.url)),ROOT=path.resolve(HERE,"../.."),args=process.argv.slice(2);
+const HERE=path.dirname(fileURLToPath(import.meta.url)),ROOT=path.resolve(HERE,"../.."),SRC_ROOT=((p)=>fs.existsSync(p+"/town/index.html")?p:ROOT)(path.resolve(HERE,"../../../playground")),args=process.argv.slice(2);
 const CAS0=r=>{r.place="casino";r.x=68;r.y=14;r.items.fi="casino";r.items.cas={ch:20000,bh:""};r.money=5000};
 // ---- 靜態伺服器（暫存複本，注入 mock）----
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"townvis-"));
-if(args.includes("--head")){execSync(`git -C "${ROOT}" archive HEAD town | tar -x -C "${tmp}"`);for(const f of fs.readdirSync(path.join(tmp,"town")))fs.renameSync(path.join(tmp,"town",f),path.join(tmp,f))}else fs.cpSync(path.join(ROOT,"town"),tmp,{recursive:true});
+if(args.includes("--head")){execSync(`git -C "${SRC_ROOT}" archive HEAD town | tar -x -C "${tmp}"`);for(const f of fs.readdirSync(path.join(tmp,"town")))fs.renameSync(path.join(tmp,"town",f),path.join(tmp,f))}else fs.cpSync(path.join(SRC_ROOT,"town"),tmp,{recursive:true});
 fs.copyFileSync(path.join(ROOT,"tools/town-mock.js"),path.join(tmp,"mock.js"));
 let html=fs.readFileSync(path.join(tmp,"index.html"),"utf8");
 if(process.env.VIS_PATCH)html=html.replace(/location\.href='(\w+\.html)'/g,"location.href=\\'$1\\'");
