@@ -2,7 +2,7 @@
 
 目標：2026-12-31 前 3 個新群體試玩（定義：一個鎮 ≥4 人，隔天 ≥3 人回來；用 `tools/stats` 查）。停損線 2027-02-26，見 `docs/monetization.md`。
 原則：只講玩法與事實；不寫形容詞、不提 12 人上限、不提訂閱（付費版未做）；建議 4 人以上一起玩。
-連結：https://jackycheung0408.github.io/life-simulator/town/
+連結：https://jackycheung0408.github.io/playground/town/
 
 ## 版本 A：群組或 Discord（短）
 ```
@@ -10,7 +10,7 @@
 手機點連結就能進，你當鎮長，傳邀請碼給朋友，大家住同一個小鎮：
 吃飯、打工、串門子、送禮、開派對。
 免費，玩 5 分鐘就知道好不好玩。
-https://jackycheung0408.github.io/life-simulator/town/
+https://jackycheung0408.github.io/playground/town/
 點「建立新小鎮」，把邀請碼丟進群組就好。
 ```
 
@@ -27,7 +27,7 @@ https://jackycheung0408.github.io/life-simulator/town/
 目前只有我的朋友在玩，所以想聽陌生人的真實感想：
 哪裡看不懂、哪裡卡住、哪裡無聊，直接講就好。
 
-連結：https://jackycheung0408.github.io/life-simulator/town/
+連結：https://jackycheung0408.github.io/playground/town/
 建議 4 人以上一起玩，一個人比較空。
 ```
 
